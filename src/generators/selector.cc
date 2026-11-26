@@ -63,7 +63,7 @@ std::unique_ptr<G4VUserPrimaryGeneratorAction> select_generator(const sim_config
     auto pos = std::make_unique<cylindrical_volume_generator>(g.drift_length, 0, g.drift_r());
     //const G4ThreeVector pos = { 3 * g.drift_r() / 3, 0., g.drift_length / 2};
     //We don't need the z offset because the cylinder is already centered at 0
-    //pos -> offset_z(g.neck_length + g.drift_length / 2);
+    pos -> offset_z( g.drift_length / 2);
     
 
     gen = (new generic_generator("opticalphoton", s.nparticles))
@@ -80,7 +80,7 @@ std::unique_ptr<G4VUserPrimaryGeneratorAction> select_generator(const sim_config
   case EventGenerator::S2: {
     auto pos = std::make_unique<el_generator>(g, 40 * um);
     //pos -> offset_z(-g.mesh_thick -g.d_gate_wire); // this is the position for the wires in pcolina
-    pos -> offset_z(g.drift_length/2 + g.frame_thick_mesh + g.d_gate_wire); //This is the position for the wires (where EL is generated for the cylinder)
+    pos -> offset_z(g.drift_length + g.frame_thick_mesh + g.d_gate_wire); //This is the position for the wires (where EL is generated for the cylinder)
 
     gen = (new generic_generator("opticalphoton", s.nparticles))
       -> pos(std::move(pos))
@@ -93,14 +93,14 @@ std::unique_ptr<G4VUserPrimaryGeneratorAction> select_generator(const sim_config
   }
 
   case EventGenerator::KR: {
-    auto pos = std::make_unique<conical_volume_generator>(g.drift_length, g.el_r(), g.cath_r());
-    pos -> offset_z(g.neck_length + g.drift_length / 2);
+    auto pos = std::make_unique<cylindrical_volume_generator>(g.drift_length, 0, g.drift_r());
+    pos -> offset_z(g.drift_length / 2);
 
-    gen = (new generic_generator("e-", 1))
+    gen = (new generic_generator(36, 83, 41.5575 * keV, 1))
       -> pos(std::move(pos))
       -> dir(std::make_unique<n4::random::direction>())
       -> pol(std::make_unique<n4::random::direction>())
-      -> fix_ene(41.5585 * keV)
+      -> fix_ene(0 * eV)
     ;
     break;
   }
@@ -128,6 +128,7 @@ std::unique_ptr<G4VUserPrimaryGeneratorAction> select_generator(const sim_config
 
   case EventGenerator::G0:{//Geantino generator
       auto pos = std::make_unique<cylindrical_volume_generator>(g.drift_length, 0, g.drift_r());//Declared in position.hh
+      pos -> offset_z(g.drift_length / 2);
       
       gen = (new generic_generator("geantino", s.nparticles))
       -> pos(std::move(pos))
@@ -140,7 +141,31 @@ std::unique_ptr<G4VUserPrimaryGeneratorAction> select_generator(const sim_config
       break;
   }
 
+  case EventGenerator::CM: {
+  // auto pos = std::make_unique<cylindrical_volume_generator>(g.drift_length, 0, g.drift_r());
+  G4ThreeVector pos = {0., 0., 0.};
 
+  gen = (new generic_generator(96, 244, 0.0, 1))
+    -> fix_pos(pos)
+    -> dir(std::make_unique<n4::random::direction>())
+    -> pol(std::make_unique<n4::random::direction>())
+    -> fix_ene(0.0 * eV)
+  ;
+  break;
+  }
+
+  case EventGenerator::CD: {
+  // auto pos = std::make_unique<cylindrical_volume_generator>(g.drift_length, 0, g.drift_r());
+  G4ThreeVector pos = {0., 0., 0.};
+
+  gen = (new generic_generator(48, 109, 0.0, 1))
+    -> fix_pos(pos)
+    -> dir(std::make_unique<n4::random::direction>())
+    -> pol(std::make_unique<n4::random::direction>())
+    -> fix_ene(0.0 * eV)
+  ;
+  break;
+  }
   }
 
   // Repeating the return type for the compiler, who was otherwise unsure

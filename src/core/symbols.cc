@@ -42,6 +42,8 @@ std::string to_string(EventGenerator x) {
     CASE(EventGenerator, KR)
     CASE(EventGenerator, FE)
     CASE(EventGenerator, G0)
+    CASE(EventGenerator, CM)
+    CASE(EventGenerator, CD)
   }
   return "";
 }
@@ -57,6 +59,8 @@ EventGenerator from_string<EventGenerator>(std::string s) {
   IF(EventGenerator, KR)
   IF(EventGenerator, FE)
   IF(EventGenerator, G0)
+  IF(EventGenerator, CM)
+  IF(EventGenerator, CD)
   EXCEPT(EventGenerator, S1)
 }
 

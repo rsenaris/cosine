@@ -1,0 +1,12 @@
+/sim/generator cd
+
+/sim/optical false
+
+
+
+
+/sim/store_steps   false
+/sim/store_sens    false
+/sim/store_ihits   true
+/sim/store_tracks  false
+/sim/store_sources true

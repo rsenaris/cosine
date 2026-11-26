@@ -26,6 +26,8 @@ enum class EventGenerator {
   KR,
   FE,
   G0,
+  CM,
+  CD,
 };
 DECLARE_STR(EventGenerator)
 
