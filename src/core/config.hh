@@ -101,6 +101,8 @@ struct geometry_config {
 
   Medium medium;
   f64 xenon_fraction = 0.1;
+  f64 gas_pressure;
+  f64 gas_temp;
 
   bool sipms_on_fp;
   bool  ptfe_on_fp;
@@ -192,12 +194,12 @@ inline geometry_config geometry_config::cylinder() {
   .thin_wire_rot         = 45   * deg,
   .sipm_size             = 6    * mm,
   .sipm_thick            = 1    * mm,
-  .sipm_gap              = 0.5  * mm,
+  .sipm_gap              = 0.2  * mm,
   .sipm_side_gap         = 0.2  * mm,
   .n_sipm_side           = 10,        // array of NxN
-  .n_blocks_side         = 5,           //array os 2NX2N (each block has 4 SIPMs. See sipm_array.cc)
+  .n_blocks_side         = 2,           //array os 2NX2N (each block has 4 SIPMs. See sipm_array.cc)
   .sipm_block_gap        = 0.2  * mm,
-  .sipm_block_size       = 15   * mm, 
+  .sipm_block_size       = 31.2 * mm, 
   .sipm_block_thick      = 2.5  * mm, 
   .cath_thick            = 5 * mm,
   .frame_thick_mesh      = 3 * mm,
@@ -217,6 +219,8 @@ inline geometry_config geometry_config::cylinder() {
 
   .medium = Medium::XENON,
   .xenon_fraction = 0.0, //in ppm
+  .gas_pressure          = 1. * bar,
+  .gas_temp              = 293.15 * kelvin,
 
 
   .sipms_on_fp   = false,

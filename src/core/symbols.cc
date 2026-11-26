@@ -66,6 +66,8 @@ std::string to_string(Medium x) {
     CASE(Medium, KRYPTON)
     CASE(Medium, ARGON)
     CASE(Medium, ARGONXENON)
+    CASE(Medium, GARGON)
+    CASE(Medium, GKRYPTON)
   }
   return "";
 }
@@ -79,6 +81,8 @@ Medium from_string<Medium>(std::string s) {
   IF(Medium, KRYPTON)
   IF(Medium, ARGON)
   IF(Medium, ARGONXENON)
+  IF(Medium, GARGON)
+  IF(Medium, GKRYPTON)
   EXCEPT(Medium, XENON)
 }
 

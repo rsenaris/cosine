@@ -79,7 +79,10 @@ messenger::messenger(sim_config& s, geometry_config& g)
   SET(ptfe_on_walls            );
   SET (mesh_cathode            );
 
-  SET(xenon_fraction), // in ppm
+  SET(xenon_fraction); // in ppm
+  SETU(gas_pressure, bar);
+  SETU(gas_temp, kelvin);
+
 
   SETU(vessel_inner        ,  mm);
   SETU(vessel_length       ,  mm);

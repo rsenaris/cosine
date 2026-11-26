@@ -54,6 +54,8 @@ cosine_lib_files    = [
  'materials/ptfe',
  'materials/silicon',
  'materials/steel',
+ 'materials/GAr',
+ 'materials/GKr',
  'geometry/calibration_belt',
  #'geometry/pcolina',
  'geometry/cylinder',

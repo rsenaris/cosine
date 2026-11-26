@@ -127,6 +127,8 @@ std::vector<ConfPar> geometry_config::parameter_list() {
 
     UNITLESS(medium),
     UNITLESS(xenon_fraction),
+    WITHUNIT(gas_pressure, bar),
+    WITHUNIT(gas_temp, kelvin),
 
     UNITLESS(  sipms_on_fp),
     UNITLESS(   ptfe_on_fp),

@@ -7,6 +7,8 @@
 #include "materials/LXe.hh"
 #include "materials/LAr.hh"
 #include "materials/LArXe.hh"
+#include "materials/GAr.hh"
+#include "materials/GKr.hh"
 #include "materials/ptfe.hh"
 #include "materials/steel.hh"
 #include "sensitive/active.hh"
@@ -38,13 +40,16 @@ void PrintSiPMPositions(const G4VPhysicalVolume *pv,
 
 
                         
-G4Material* get_medium(Medium m, f64 xenon_fraction) {
+G4Material* get_medium(Medium m, f64 xenon_fraction, f64 pressure, f64 temperature) {
   switch (m) {
   case Medium::XENON     : return LXe_with_properties(); //imported from LXe.hh
   case Medium::ARGON     : return LAr_with_properties(); //imported from LAr.hh
   case Medium::ARGONXENON: return LArXe_with_properties(xenon_fraction); //imported from LArXe.hh
   case Medium::KRYPTON   :
     G4Exception("[get_medium]", "", FatalException, "Krypton not implemented yet");
+  
+  case Medium::GARGON    : return GAr_with_properties(pressure, temperature);
+  case Medium::GKRYPTON   : return GKr_with_properties(pressure, temperature);
   };
   // unreachable, but C++ wants a receipt.
   return nullptr;
@@ -55,7 +60,7 @@ auto cylinder(const geometry_config& g){
 
   //Defining materials to be used in the geometry
   auto air   = n4::material("G4_AIR");
-  auto medium = get_medium(g.medium, g.xenon_fraction);
+  auto medium = get_medium(g.medium, g.xenon_fraction, g.gas_pressure, g.gas_temp);
   auto ptfe  =  ptfe_with_properties();
   auto steel = steel_with_properties();
 

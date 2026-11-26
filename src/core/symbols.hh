@@ -34,6 +34,8 @@ enum class Medium {
   KRYPTON,
   ARGON,
   ARGONXENON,
+  GARGON,
+  GKRYPTON,
 };
 DECLARE_STR(Medium)
 
