@@ -6,6 +6,7 @@
 #include <G4Exception.hh>
 #include <G4GenericMessenger.hh>
 #include <G4ThreeVector.hh>
+#include <G4UImanager.hh>
 #include <Randomize.hh>
 
 #include <memory>
@@ -15,6 +16,7 @@ messenger::messenger(sim_config& s, geometry_config& g)
     : s_(s), g_(g), msg_(nullptr) //change configuration and geometry when I run the simulation with a .mac file without compiling
 {
   msg_ = std::make_unique<G4GenericMessenger>(this, "/sim/", "Simulation parameters");
+  set_generator(to_string(s_.generator));
 
   // This one is better implemented as a method because there is no nice way of
   // inserting it in the flow
@@ -123,6 +125,8 @@ void messenger::set_medium(std::string s) {
 
 void messenger::set_generator(std::string s) {
   s_.generator = from_string<EventGenerator>(s);
+  G4UImanager::GetUIpointer()->SetAlias(
+      s_.generator == EventGenerator::CM ? "source_is_cm 1" : "source_is_cm 0");
 }
 
 void messenger::set_vertex_x(f64 x) {

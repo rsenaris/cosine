@@ -1,0 +1,2 @@
+/control/doif {source_is_cm} == 1 /run/initialize
+/control/doif {source_is_cm} == 1 /process/had/rdm/nucleusLimits 244 244 96 96

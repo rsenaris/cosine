@@ -81,6 +81,7 @@ int main(int argc, char* argv[]) {
     .geometry([&geoconf]() { return cylinder(geoconf); }) //choose config
     .actions(create_actions(simconf.nparticles, simconf, geoconf))
 
+    .apply_late_macro("macs/source-decay.mac")
     .apply_cli_late() // CLI --late executed at this point
 
     .run();
