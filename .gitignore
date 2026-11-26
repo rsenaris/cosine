@@ -19,4 +19,4 @@ out/
 log/
 .venv_old/
 .venv/
-scripts/__pycache__
+scripts/__pycache__scripts/analysis_results/*.h5
