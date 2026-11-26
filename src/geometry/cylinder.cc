@@ -82,8 +82,8 @@ auto cylinder(const geometry_config& g){
 
 
   auto world = n4::box("world")
-    .xy(1.5 * g.vessel_outer )
-    .z(1.5 * g.vessel_length)
+    .xy(10 * g.vessel_outer )
+    .z(10 * g.vessel_length)
     .vis(transparent)
     .volume(air);
 
@@ -95,6 +95,7 @@ auto cylinder(const geometry_config& g){
     .vis(tgray)
     .place(steel)
     .in(world)
+    .at_z(g.drift_length/2.)
     .now();
 
 
@@ -105,6 +106,7 @@ auto cylinder(const geometry_config& g){
       .vis(tblue)
       .place(medium)
       .in(world)
+      .at_z(g.drift_length/2.)
       .now();
 
   auto reflector = n4::tubs("reflector")
