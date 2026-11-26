@@ -150,7 +150,7 @@ G4LogicalVolume* build_sipm_array_2x2(f64 block_size, f64 block_thick, f64 sipm_
       auto x = i * pitch + start;
       auto y = j * pitch + start;
       // char name[20];
-      auto copy_no = (2 * row_idx + i) * n_blocks_side + 2 * column_idx + j;
+      auto copy_no = (2 * row_idx + i) * (2 * n_blocks_side) + 2 * column_idx + j;
       n4::place(sipm)
         .at(x, y, z)
         .in(support)
@@ -160,6 +160,56 @@ G4LogicalVolume* build_sipm_array_2x2(f64 block_size, f64 block_thick, f64 sipm_
     }
   }
   return support;
+}
+
+
+G4LogicalVolume* build_sipm_array_5x5(f64 block_size, f64 block_thick, f64 sipm_size, f64 sipm_thick, f64 sipm_gap, f64 sipm_side_gap, u16 row_idx, u16 column_idx, u16 n_blocks_side) {
+  auto pitch = (sipm_size + sipm_gap);
+  auto start = -2.0 * pitch;
+
+  auto silicon = silicon_with_properties();
+  auto ptfe    =    ptfe_with_properties();
+
+  auto blue  = n4::vis_attributes().visible(true).color(G4Color::Blue());
+  auto brown = n4::vis_attributes().visible(true).color(G4Color::Brown());
+
+
+  auto support = n4::box("support")
+    .xy(block_size)
+    .z(block_thick)
+    .vis(brown)
+    .volume(ptfe);
+
+  new G4LogicalSkinSurface("support_surface", support, ptfe_surface());
+
+
+  auto sipm = n4::box("sipm")
+    .xy(sipm_size)
+    .z(sipm_thick)
+    .vis(blue)
+    .volume(silicon);
+  sipm->SetSensitiveDetector(sensitive_sipm().release());
+
+  new G4LogicalSkinSurface("sipm_surface", sipm, silicon_surface());
+
+  auto z = -(block_thick - sipm_thick) / 2.; //We put the SiPMs on the bottom half of the support (we can easily invert it with a rotation)
+  // auto n = 0u;
+  for   (auto i = 0u; i < 5; i++) {
+    for (auto j = 0u; j < 5; j++) {
+      auto x = i * pitch + start;
+      auto y = j * pitch + start;
+      // char name[20];
+      auto copy_no = (5 * row_idx + i) * (5 * n_blocks_side) + 5 * column_idx + j;
+      n4::place(sipm)
+        .at(x, y, z)
+        .in(support)
+        .copy_no(copy_no)
+        // .name(name)
+        .now();
+    }
+  }
+  return support;
+
 }
 
 
@@ -179,7 +229,7 @@ G4LogicalVolume* build_segmentated_sipm_array(u16 n_blocks_side, f64 block_gap, 
   
   for (auto i = 0u; i < n_blocks_side; i++) {
     for (auto j = 0u; j< n_blocks_side; j++)  {
-      auto block = build_sipm_array_2x2(block_size, block_thick, sipm_size, sipm_thick, sipm_gap, sipm_side_gap, i, j, n_blocks_side);
+      auto block = build_sipm_array_5x5(block_size, block_thick, sipm_size, sipm_thick, sipm_gap, sipm_side_gap, i, j, n_blocks_side);
       auto x = i * pitch + start;
       auto y = j * pitch + start;
 
