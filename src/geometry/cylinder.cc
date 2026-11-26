@@ -104,6 +104,7 @@ auto cylinder(const geometry_config& g){
       .r(g.vessel_inner / 2)
       .z(g.vessel_length)
       .vis(tblue)
+      .sensitive(sensitive_noble().release())
       .place(medium)
       .in(world)
       .at_z(g.drift_length/2.)
